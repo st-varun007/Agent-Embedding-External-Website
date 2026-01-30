@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messaging Test Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f7f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+        h1 { color: #00a1e0; }
+        p { line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hello!</h1>
+        <p>This is a sample page for testing your <strong>Salesforce Enhanced Messaging</strong> deployment.</p>
+        <p>The chat widget should appear in the bottom right corner once the script loads successfully.</p>
+    </div>
+
+    <script type='text/javascript'>
+        function initEmbeddedMessaging() {
+            try {
+                embeddedservice_bootstrap.settings.language = 'en_US'; 
+
+                embeddedservice_bootstrap.init(
+                    '00Dfj00000FWklR',
+                    'Enhanced_Messaging_Channel_v2',
+                    'https://orgfarm-dd0f098c1a-dev-ed.develop.my.site.com/ESWEnhancedMessagingCha1768224410814',
+                    {
+                        scrt2URL: 'https://orgfarm-dd0f098c1a-dev-ed.develop.my.salesforce-scrt.com'
+                    }
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        };
+    </script>
+    <script type='text/javascript' src='https://orgfarm-dd0f098c1a-dev-ed.develop.my.site.com/ESWEnhancedMessagingCha1768224410814/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+    </body>
+</html>
