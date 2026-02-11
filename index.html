@@ -35,25 +35,25 @@
         <p>This is a sample page for testing your <strong>Salesforce Enhanced Messaging</strong> deployment.</p>
         <p>The chat widget should appear in the bottom right corner once the script loads successfully.</p>
     </div>
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
 
-    <script type='text/javascript'>
-        function initEmbeddedMessaging() {
-            try {
-                embeddedservice_bootstrap.settings.language = 'en_US'; 
+			embeddedservice_bootstrap.init(
+				'00DgL00000K4npp',
+				'MsCh1',
+				'https://orgfarm-e3aeb04da1-dev-ed.develop.my.site.com/ESWMsCh11770618779808',
+				{
+					scrt2URL: 'https://orgfarm-e3aeb04da1-dev-ed.develop.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://orgfarm-e3aeb04da1-dev-ed.develop.my.site.com/ESWMsCh11770618779808/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 
-                embeddedservice_bootstrap.init(
-                    '00Dfj00000FWklR',
-                    'Enhanced_Messaging_Channel_v2',
-                    'https://orgfarm-dd0f098c1a-dev-ed.develop.my.site.com/ESWEnhancedMessagingCha1768224410814',
-                    {
-                        scrt2URL: 'https://orgfarm-dd0f098c1a-dev-ed.develop.my.salesforce-scrt.com'
-                    }
-                );
-            } catch (err) {
-                console.error('Error loading Embedded Messaging: ', err);
-            }
-        };
-    </script>
-    <script type='text/javascript' src='https://orgfarm-dd0f098c1a-dev-ed.develop.my.site.com/ESWEnhancedMessagingCha1768224410814/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
-    </body>
+   </body>
 </html>
